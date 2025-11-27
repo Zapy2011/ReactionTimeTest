@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Time Test</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="settings.css">
+    <!-- pocket stylesheet removed (cat feature) -->
+</head>
+<body>
+    
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html">Game</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+            <li><a href="bugs.html">Bug Reports</a></li>
+        </ul>
+    </nav>
+    <div class="page-container settings-container">
+        <div class="settings-slider">
+            <div class="slide" id="game-settings">
+                <div class="settings-header">
+                    <button class="arrow left-arrow" style="visibility: hidden;">&lt;</button>
+                    <h2>Game Settings</h2>
+                    <button class="arrow right-arrow">&gt;</button>
+                </div>
+                <div class="setting-item setting-item-center" id="themeToggle">
+                    <span id="themeValue">Day</span>
+                </div>
+                <div class="setting-item">
+                    <label for="countdownToggle" id="countdownToggleLabel">3-Seconds Countdown:</label>
+                    <input type="checkbox" id="countdownToggle">
+                </div>
+                <div class="setting-item" id="countdownSecondsRow">
+                    <label for="countdownSeconds">Seconds:</label>
+                    <div id="countdownSeconds" class="setting-options">
+                        <span class="option" data-value="1">1</span>
+                        <span class="option" data-value="2">2</span>
+                        <span class="option" data-value="3">3</span>
+                        <span class="option" data-value="4">4</span>
+                        <span class="option" data-value="5">5</span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label>Scores:</label>
+                    <div id="leaderboardPosition" class="setting-options">
+                        <span class="option" data-value="left">Left</span>
+                        <span class="option" data-value="right">Right</span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label for="menuUnderlineColor">UnderlineColor:</label>
+                    <div class="setting-controls">
+                        <span class="control color-control">
+                            <input type="color" id="menuUnderlineColor" value="#00aaff">
+                        </span>
+                        <button id="resetUnderlineColor" class="reset-btn control" title="Reset underline color to theme default">Reset</button>
+                    </div>
+                    <span id="resetMsg" class="reset-msg" aria-live="polite" style="display:none">Underline color reset</span>
+                </div>
+                <div class="setting-item">
+                    <label for="underlineStyle">Underline Style:</label>
+                    <div id="underlineStyle" class="setting-options">
+                        <span class="option" data-value="default">Default</span>
+                        <span class="option" data-value="dotted">Dotted</span>
+                        <span class="option" data-value="dashed">Dashed</span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label for="fastPerformanceToggle">Fast Performance:</label>
+                    <input type="checkbox" id="fastPerformanceToggle">
+                </div>
+                <div class="setting-item">
+                    <label>Keybinds:</label>
+                    <div class="keybind-container">
+                        <div class="keybind-column">
+                            <div class="keybind-setting">
+                                <label for="keyStart">Start:</label>
+                                <input type="text" id="keyStart" class="key-input" maxlength="10" value="S">
+                            </div>
+                            <div class="keybind-setting expandable-setting">
+                                <label for="keyClick">Click:</label>
+                                <input type="text" id="keyClick" class="key-input" maxlength="10" value=" ">
+                            </div>
+                        </div>
+                        <div class="keybind-column">
+                            <div class="keybind-setting">
+                                <label for="keyCancel">Cancel:</label>
+                                <input type="text" id="keyCancel" class="key-input" maxlength="10" value="C">
+                            </div>
+                            <div class="keybind-setting expandable-setting">
+                                <button id="resetKeybinds" class="reset-btn control">Reset</button>
+                            </div>
+                        </div>
+                        <button id="expandKeybinds" class="expand-btn">&darr;</button>
+                    </div>
+                </div>
+                <div class="setting-item dropdown">
+                    <div class="setting-item-header">
+                        <div class="setting-item-header-title">
+                            <label for="animationStyle">Fade-in Animation:</label>
+                        </div>
+                        <div class="setting-item-header-button">
+                            <button class="expand-btn">&darr;</button>
+                        </div>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="animation-setting-container">
+                            <div id="animationToggle" class="setting-item-center">
+                                <span id="animationToggleValue" class="option">Off</span>
+                            </div>
+                            <div class="spacer"></div>
+                            <div id="animationOptionsContainer" class="setting-options-container" style="display: none;">
+                                <div id="animationStyle" class="setting-options expandable">
+                                    <span class="option" data-value="subtle">Subtle</span>
+                                    <span class="option" data-value="slide">Slide</span>
+                                    <span class="option" data-value="blur">Blur</span>
+                                    <span class="option" data-value="zoom">Zoom</span>
+                                    <span class="option" data-value="pixelated">Pixelated</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="game-change">
+                <div class="settings-header">
+                    <button class="arrow left-arrow">&lt;</button>
+                    <h2>Game Change</h2>
+                    <button class="arrow right-arrow" style="visibility: hidden;">&gt;</button>
+                </div>
+                <div class="vertical-slider-container">
+                    <!-- TODO: Implement Game Change functionality -->
+                    <button class="arrow up-arrow button-hover">&uarr;</button>
+                    <div class="vertical-slider-viewport">
+                        <div class="vertical-slider-options">
+                            <div class="game-change-option">Normal</div>
+                            <div class="game-change-option">Starry Night</div>
+                            <div class="game-change-option">Abyss</div>
+                            <div class="game-change-option">Volcano</div>
+                            <div class="game-change-option">Peaceful</div>
+                            <div class="game-change-option">Grassy</div>
+                            <div class="game-change-option">Dessert</div>
+                            <div class="game-change-option">Pixel</div>
+                            <div class="game-change-option">Funny</div>
+                        </div>
+                    </div>
+                    <button class="arrow down-arrow button-hover">&darr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cat/pocket removed per user request -->
+    <script src="./common.js" defer></script>
+</body>
+</html>
